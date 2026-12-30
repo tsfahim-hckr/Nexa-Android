@@ -5,6 +5,7 @@ on:
     paths:
       - 'Nexa-main-github-upload-ready.zip'
       - '.github/workflows/build-apk.yml'
+      - 'scripts/fix-google-auth.py'
   workflow_dispatch:
 
 permissions:
@@ -39,6 +40,7 @@ jobs:
             exit 1
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          python3 scripts/fix-google-auth.py "$PROJECT_DIR"
 
       - name: Build debug APK
         working-directory: ${{ env.PROJECT_DIR }}
